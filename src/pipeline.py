@@ -99,28 +99,38 @@ def run_pipeline(
             product_out = campaign_out / slug
             product_out.mkdir(parents=True, exist_ok=True)
 
-            # Determine display message: prefer localized for first locale, else campaign
-            message = brief.campaign_message
-            if brief.localized_messages:
-                message = brief.localized_messages[0].message
+            # English (brief.campaign_message) is always rendered — the brief's
+            # minimum requirement is "English at least, localized is a plus".
+            # Each localized_messages entry renders as an *additional*,
+            # locale-suffixed creative (e.g. 1x1.es-MX.psd) rather than replacing
+            # English — previously the first localized_messages entry silently
+            # overrode English whenever any locale was present, picked by
+            # whatever order it happened to appear in the brief's YAML.
+            message_variants: list[tuple[str, str]] = [("", brief.campaign_message)]
+            for loc in brief.localized_messages:
+                if loc.message == brief.campaign_message:
+                    continue  # identical text already covered by the English variant
+                message_variants.append((f".{loc.locale}", loc.message))
 
             for ratio_name, (w, h) in RATIOS.items():
                 if target_ratio is not None and ratio_name != target_ratio:
                     continue
-                psd_path = product_out / f"{ratio_name}.psd"
 
-                # Refuse to overwrite an existing PSD unless --force
-                if psd_path.exists() and not force:
-                    emit(f"  Skipping {slug}/{ratio_name}.psd (exists; use --force to overwrite)")
-                    continue
+                for suffix, message in message_variants:
+                    psd_path = product_out / f"{ratio_name}{suffix}.psd"
 
-                layers = build_layer_stack(
-                    hero, w, h, message, logo_image,
-                    ratio_name=ratio_name, templates_dir=assets_dir / "templates",
-                    background_image=background_image, font_path=font_path,
-                )
-                write_psd(layers, psd_path)
-                emit(f"  Wrote {slug}/{ratio_name}.psd")
+                    # Refuse to overwrite an existing PSD unless --force
+                    if psd_path.exists() and not force:
+                        emit(f"  Skipping {slug}/{ratio_name}{suffix}.psd (exists; use --force to overwrite)")
+                        continue
+
+                    layers = build_layer_stack(
+                        hero, w, h, message, logo_image,
+                        ratio_name=ratio_name, templates_dir=assets_dir / "templates",
+                        background_image=background_image, font_path=font_path,
+                    )
+                    write_psd(layers, psd_path)
+                    emit(f"  Wrote {slug}/{ratio_name}{suffix}.psd")
 
         timings["compose_write_psd"] = time.monotonic() - t0
 
