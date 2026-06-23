@@ -1,0 +1,38 @@
+campaign: "Stay Fresh. Stay Bold."
+target_region: "North America"
+target_audience: "Health-conscious millennials and Gen Z adults aged 22–38 who value premium everyday products, clean design, and wellness-adjacent routines."
+campaign_message: "Stay fresh, stay bold."
+
+prohibited_words:
+  - "guaranteed"
+  - "miracle"
+  - "detox"
+  - "treatment"
+  - "healthiest"
+  
+
+brand_colors:
+  - "#0A1D3A"
+  - "#3FA7D6"
+  - "#B6D7EA"
+  - "#E6F2FA"
+  - "#E4E7EB"
+  - "#FFFFFF"
+
+products:
+  - name: "AquaPure Still Mineral Water"
+    description: "Premium still mineral water in a frosted blue glass bottle with a clean modern label, dark navy wordmark, and aqua droplet icon."
+  - name: "AquaPure 750ml Glass Bottle"
+    description: "A tall blue-tinted 750 ml still mineral water bottle with a minimalist white label, navy wordmark, and refined droplet brand mark."
+  - name: "AquaPure Desk Edition"
+    description: "Premium still mineral water designed for modern desks, studios, meetings, and daily rituals."
+  - name: "AquaPure Bottle and Carrier System"
+    description: "AquaPure still mineral water shown across bottle packaging, tote carrier, and clean retail display applications."
+
+localized_messages:
+  - locale: "en-US"
+    message: "Stay fresh, stay bold."
+  - locale: "es-MX"
+    message: "Mantente fresco, mantente audaz."
+  - locale: "fr-CA"
+    message: "Restez frais. Restez audacieux."

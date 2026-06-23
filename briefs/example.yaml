@@ -1,0 +1,24 @@
+campaign: "Summer Refresh 2025"
+target_region: "North America"
+target_audience: "Health-conscious millennials aged 25–35"
+campaign_message: "Stay fresh, stay bold."
+prohibited_words:
+  - "guaranteed"
+  - "miracle"
+  - "cure"
+brand_colors:
+  - "#00A8E0"
+  - "#FF5733"
+
+products:
+  - name: "CitrusBlast Juice"
+    description: "Cold-pressed orange and grapefruit juice in a sleek glass bottle, vibrant citrus colors"
+  - name: "AquaPure Water"
+    description: "Premium still mineral water in a frosted blue bottle with clean modern label"
+
+localized_messages:
+  - locale: "es-MX"
+    message: "Mantente fresco, mantente audaz."
+  - locale: "en-US"
+    message: "Stay fresh, stay bold."
+

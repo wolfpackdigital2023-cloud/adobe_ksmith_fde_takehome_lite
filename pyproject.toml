@@ -1,0 +1,31 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "creative-automation-pipeline"
+version = "0.1.0"
+description = "Provider-agnostic GenAI pipeline for localized social ad creatives"
+requires-python = ">=3.11"
+dependencies = [
+    "pydantic>=2.0",
+    "pydantic-settings>=2.0",
+    "PyYAML>=6.0",
+    "Pillow>=10.0",
+    "numpy>=1.24",
+    "pytoshop>=1.2",
+    "six",          # undeclared pytoshop dependency (2018 package, pre-dates PEP 517)
+    "psd-tools>=1.9",
+    "fastapi>=0.100",
+    "uvicorn>=0.22",
+    "openai>=1.0",
+    "python-dotenv>=1.0",
+    "python-multipart>=0.0.6",
+]
+
+[project.scripts]
+cap = "src.cli:main"
+
+[tool.hatch.build.targets.wheel]
+# src/ is the package itself (not a src-layout wrapper directory)
+packages = ["src"]
